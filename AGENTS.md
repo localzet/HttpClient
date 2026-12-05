@@ -22,9 +22,9 @@
 
 Опорные файлы: `README.md`, `README.ru.md`, `.github/CONTRIBUTING.md`, `.github/SECURITY.md`.
 
-`composer.json`: localzet/http; runtime "^8.0"; localzet/server.
+`composer.json`: `localzet/http`; runtime `^8.2`; `localzet/server: ^7.0`.
 
-Именованных test/lint/build-скриптов в проверенных JSON-манифестах нет. Перед запуском выбери существующую команду из CI, конфигурации тестов или Makefile; не выдавай предполагаемую команду за проверенную.
+Объявленные проверки: `composer run test` (регрессия параметров/redirect), `composer run test:integration` (loopback HTTP), `composer run test:tls` (loopback TLS с временным сертификатом), `composer run lint`.
 
 Команды выше найдены в манифестах, а не проверены запуском. Перед выполнением прочитай их реализацию, нужные переменные и внешние зависимости. Не запускай нагрузочные, сетевые, deploy/migration-задачи или полный train как обычный smoke test.
 
